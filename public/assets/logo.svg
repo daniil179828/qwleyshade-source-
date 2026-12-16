@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="QWLEY SHADE">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3de8ff"/>
+      <stop offset=".5" stop-color="#7c5cff"/>
+      <stop offset="1" stop-color="#ff4fd8"/>
+    </linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#07060d" stop-opacity="0"/>
+      <stop offset="1" stop-color="#07060d" stop-opacity=".75"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 6 114 35v58L64 122 14 93V35z" fill="#0d0b1a" stroke="url(#g)" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="64" cy="62" r="25" fill="none" stroke="url(#g)" stroke-width="11"/>
+  <path d="M69 74 94 100" stroke="url(#g)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M64 6 114 35v58L64 122z" fill="url(#s)"/>
+</svg>
