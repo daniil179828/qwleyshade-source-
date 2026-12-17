@@ -57,7 +57,7 @@ $('#home').addEventListener('touchend',e=>{
 $('input').oninput=e=>$('.split').style.setProperty('--pos',e.target.value+'%')
 const files=[
  ['Windows','win','EXE · 12.5 MB',$('.primary').href],
- ['Android','android','APK · ARM64 · 240.9 MB','https://media.githubusercontent.com/media/daniil179828/apkqwleyshade/main/qwleyshade-Roblox-2.744.1081-arm64-v8a.apk'],
+ ['Android','android','APK · ARM64 · ~156 MB','/api/download?platform=android'],
  ['iOS','apple','IPA · 131.5 MB','https://media.githubusercontent.com/media/daniil179828/ipaqwleyshade/main/QwleyShade-2.743.1136-fixed.ipa'],
  ['Other','ext','ZIP · External version','https://raw.githubusercontent.com/daniil179828/external/main/external%20version%20for-version-dd5930ab197f4590.zip']
 ]
