@@ -59,7 +59,7 @@ const files=[
  ['Windows','win','EXE · 12.5 MB',$('.primary').href],
  ['Android','android','APK · ARM64 · ~156 MB','/api/download?platform=android'],
  ['iOS','apple','IPA · 131.5 MB','https://media.githubusercontent.com/media/daniil179828/ipaqwleyshade/main/QwleyShade-2.743.1136-fixed.ipa'],
- ['Other','ext','ZIP · External version','https://raw.githubusercontent.com/daniil179828/external/main/external%20version%20for-version-dd5930ab197f4590.zip']
+ ['Other','ext','Archive · External version','https://github.com/daniil179828/external']
 ]
 const icon=id=>'<svg><use href="#'+id+'"/></svg>'
 for(const [name,id,size,url] of files){
@@ -68,6 +68,14 @@ for(const [name,id,size,url] of files){
  link.innerHTML=icon(id)+'<span>'+name+'<small>'+size+'</small></span>'+icon('down')
  $('.files').append(link)
 }
+const otherLink=document.querySelector('.files a:last-child')
+fetch('https://api.github.com/repos/daniil179828/external/contents/')
+ .then(r=>{if(!r.ok)throw new Error();return r.json()})
+ .then(list=>{
+  const f=(Array.isArray(list)?list:[]).find(x=>x.type==='file'&&!x.name.startsWith('.'))
+  if(f&&f.download_url)otherLink.href=f.download_url
+ })
+ .catch(()=>{otherLink.href='https://github.com/daniil179828/external'})
 const ua=navigator.userAgent
 const preferred=/Android/i.test(ua)?1:/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?2:0
 const [platform,symbol,,url]=files[preferred]
@@ -133,7 +141,7 @@ const translations = {
   "Interior": "Интерьер",
   "Hall": "Зал",
   "Other": "Другое",
-  "ZIP · External version": "ZIP · Внешняя версия"
+  "Archive · External version": "Архив · Внешняя версия"
 }
 translations['Download for '+platform]='Скачать для '+platform
 for(const [,,size] of files) if(!Object.hasOwn(translations,size)) translations[size]=size.replace('.',',').replace(' MB',' МБ')
